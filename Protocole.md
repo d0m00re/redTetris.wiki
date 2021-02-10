@@ -11,7 +11,7 @@ interface IUser {
 }
 ```
 ### ROOM
-```
+```ts
 enum ERoomState {
   WAIT_USER = 'WAIT_USER',
   RUNING_GAME = 'RUNING_GAME',
@@ -27,11 +27,12 @@ interface IRoom {
 }
 ```
 ### global
+```ts
 interface IGlobal {
   users: IUser[];
   rooms: IRoom[];
 }
-
+```
 ## LOGIN
 
 ## JOIN ROOM
