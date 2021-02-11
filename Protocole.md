@@ -34,7 +34,26 @@ interface IGlobal {
 }
 ```
 ## LOGIN
-
+```
+client : SOCKET_SEND_USERNAME username
+server:
+send all rooms
+send all users
+```
 ## JOIN ROOM
+```
+if unknown room:
+* create it
+* add new room on the server
+* set owner
+* server send new room to the client : SOCKET_NEW_ROOM
+* server send confimation on new room data
+```
 
+```
+client : SOCKET_JOIN_ROOM roomname:string
+server:
+SOCKET_NEW_ROOM : send new room to all client
+SOCKET_CONFIRM_JOIN_ROOM : confirmation data
+```
 ## 
