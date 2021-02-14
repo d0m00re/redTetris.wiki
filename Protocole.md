@@ -56,4 +56,19 @@ server:
 SOCKET_NEW_ROOM : send new room to all client
 SOCKET_CONFIRM_JOIN_ROOM : confirmation data
 ```
-## 
+## GET TETRIMINOS
+return a tetriminos from the server.
+```
+{
+tetri,
+err,
+errMsg
+} 
+
+{
+export interface ITetriminos {
+    shape : TTetri,
+    color : string
+}
+}
+```
