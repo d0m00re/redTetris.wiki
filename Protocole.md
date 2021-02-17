@@ -48,6 +48,10 @@ if unknown room:
 * set owner
 * server send new room to the client : SOCKET_NEW_ROOM
 * server send confimation on new room data
+
+* save current room on client : SET_ROOM
+SET_ROOM take room object
+
 ```
 
 ```
