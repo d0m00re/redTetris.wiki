@@ -1,4 +1,4 @@
-# Protocole
+# Game Object Protocol
 
 ## OBJECT PROTOCOL
 
