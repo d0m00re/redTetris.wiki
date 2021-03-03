@@ -5,11 +5,20 @@
 ### USER
 ```ts
 interface IUser {
-  username: string;
-  room: string;
-  uuid: string;
+    name: string;
+    room: string;
+    uuid: string;
+    isAlive ?: boolean;
 }
 ```
+
+### USER LIST
+```ts
+class UserList {
+rooms : User[]; // implement IUserInterface
+}
+```
+
 ### ROOM
 ```ts
 enum ERoomState {
@@ -18,19 +27,26 @@ enum ERoomState {
   END_GAME = 'END_GAME',
 }
 
+### ROOMLIST
+```ts
+class RoomList {
+rooms : Room[];
+}
+```
+
 interface IRoom {
   name: string;
   uuid: string;
-  userList : IUser[];
-  owner : IUser;
-  state : ERoomState;
+  userList: string[];
+  owner: string;
+  state: ERoomState;
 }
 ```
 ### global
 ```ts
 interface IGlobal {
-  users: IUser[];
-  rooms: IRoom[];
+  users: UserList;
+  rooms: RoomList;
 }
 ```
 ## LOGIN
