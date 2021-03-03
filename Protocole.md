@@ -58,7 +58,7 @@ interface IRoom {
   state: ERoomState;
 }
 ```
-### global
+### GLOBAL
 store user and room
 ```ts
 interface IGlobal {
@@ -97,6 +97,7 @@ SOCKET_CONFIRM_JOIN_ROOM : set roomdata
 ```
 ## SOCKET_GET_NEXT_TETRIMINOS
 ### current version
+```ts
 client:
 SOCKET_GET_NEXT_TETRIMINOS
 server : 
@@ -104,39 +105,16 @@ SOCKET_GET_NEXT_TETRIMINOS tetriminos : ITetri
 
 ### future version : 
 send only id of a tetriminos
-
-```
-if unknown room:
-* create it
-* add new room on the server
-* set owner
-* server send new room to the client : SOCKET_NEW_ROOM
-* server send confirmation on new room data
-
-* save current room on client : SET_ROOM
-SET_ROOM take room object
-
 ```
 
+## SOCKET RUN GAME
 ```
-client : SOCKET_JOIN_ROOM roomname:string
-server:
-SOCKET_NEW_ROOM : send new room to all client
-SOCKET_CONFIRM_JOIN_ROOM : confirmation data
-```
-## GET TETRIMINOS
-return a tetriminos from the server.
-```
-{
-tetri,
-err,
-errMsg
-} 
+client : SOCKET_RUN_GAME roomName : string 
+server receive : 
+// owner check update room
+// all user connect
+SOCKET_UPDATE_ROOM : {room : IRoom, error : false, errorMsg : ''}
+// send 2 tetriminos of our current player
+SOCKET_GET_NEXT_TETRIMINOS {tetris : ITetriminos[], err : false, errMsg : ''}
 
-{
-export interface ITetriminos {
-    shape : TTetri,
-    color : string
-}
-}
 ```
