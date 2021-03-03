@@ -114,6 +114,7 @@ server receive :
 // owner check update room
 // all user connect
 SOCKET_UPDATE_ROOM : {room : IRoom, error : false, errorMsg : ''}
+
 // send 2 tetriminos of our current player
 SOCKET_GET_NEXT_TETRIMINOS {tetris : ITetriminos[], err : false, errMsg : ''}
 
