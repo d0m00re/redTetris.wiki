@@ -70,6 +70,21 @@ SOCKET_ALL_ROOMS {users : IUsers[] , rooms : IRooms[]};
 ```
 ## JOIN ROOM
 ```
+client :  SOCKET_JOIN_ROOM roomname : string
+server:
+// send to all client the new room
+SOCKET_NEW_ROOM room : IRoom
+
+// send to client - current room
+SOCKET_CONFIRM_JOIN_ROOM room : IRoom
+
+// client - pour le moment on va dupliquer les rooms
+receive : 
+SOCKET_NEW_ROOM : patch list room
+SOCKET_CONFIRM_JOIN_ROOM : set roomdata
+
+```
+```
 if unknown room:
 * create it
 * add new room on the server
