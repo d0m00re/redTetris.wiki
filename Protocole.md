@@ -1,3 +1,8 @@
+# important file :
+client protocole emit : socketIO.js
+
+server protocole emit : index.ts(tmp)
+
 # Game Object Protocol
 
 ## OBJECT PROTOCOL
@@ -43,6 +48,7 @@ interface IRoom {
 }
 ```
 ### global
+store user and room
 ```ts
 interface IGlobal {
   users: UserList;
@@ -50,11 +56,17 @@ interface IGlobal {
 }
 ```
 ## LOGIN
-```
-client : SOCKET_SEND_USERNAME username
+```ts
+client : SOCKET_SEND_USERNAME username : string
 server:
-send all rooms
-send all users
+// confirm user creation
+SOCKET_RECV_USERNAME, {username ; string, error : boolean errorMsg : string};
+
+// Send all rooms and all user to the client
+SOCKET_ALL_ROOMS {users : IUsers[] , rooms : IRooms[]};
+
+// Client
+// save users and rooms inside a reducer
 ```
 ## JOIN ROOM
 ```
@@ -63,7 +75,7 @@ if unknown room:
 * add new room on the server
 * set owner
 * server send new room to the client : SOCKET_NEW_ROOM
-* server send confimation on new room data
+* server send confirmation on new room data
 
 * save current room on client : SET_ROOM
 SET_ROOM take room object
