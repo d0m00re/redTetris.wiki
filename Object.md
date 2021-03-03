@@ -33,7 +33,7 @@ class RoomList {
 rooms : Room[];
 }
 ```
-
+```ts
 interface IRoom {
   name: string;
   uuid: string;
