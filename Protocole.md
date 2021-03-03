@@ -38,6 +38,17 @@ class RoomList {
 rooms : Room[];
 }
 ```
+
+### TETRIMINOS
+```ts
+// shape : store all rotation for a tetriminos
+// color ; color of this shape // useless
+interface ITetriminos {
+    shape : number[][][],
+    color : string
+}
+```
+
 ```ts
 interface IRoom {
   name: string;
@@ -84,6 +95,16 @@ SOCKET_NEW_ROOM : patch list room
 SOCKET_CONFIRM_JOIN_ROOM : set roomdata
 
 ```
+## SOCKET_GET_NEXT_TETRIMINOS
+### current version
+client:
+SOCKET_GET_NEXT_TETRIMINOS
+server : 
+SOCKET_GET_NEXT_TETRIMINOS tetriminos : ITetri
+
+### future version : 
+send only id of a tetriminos
+
 ```
 if unknown room:
 * create it
