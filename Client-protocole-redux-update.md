@@ -1,0 +1,1 @@
+# describe redux management when we receive a socket
