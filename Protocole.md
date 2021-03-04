@@ -119,3 +119,6 @@ SOCKET_UPDATE_ROOM : {room : IRoom, error : false, errorMsg : ''}
 SOCKET_GET_NEXT_TETRIMINOS {tetris : ITetriminos[], err : false, errMsg : ''}
 
 ```
+
+## SOCKET USER DAD
+goal : when an user die we save it on server and send back to the client
