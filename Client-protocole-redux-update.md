@@ -4,6 +4,8 @@
 ```
 when reach isLoose function === true
 emit SOCKET_USER_DEAD
-receive new user update
-update |  patchUser user
+receive SOCKET_USER_DEAD
+dispatch(type : SOCKET_PATCH_USER)
+
+
 ```
