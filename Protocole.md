@@ -122,3 +122,9 @@ SOCKET_GET_NEXT_TETRIMINOS {tetris : ITetriminos[], err : false, errMsg : ''}
 
 ## SOCKET USER DAD
 goal : when an user die we save it on server and send back to the client
+
+### SOCKET_UPDATE_TETRI_BOARD
+server send SOCKET_UPDATE_TETRI_BOARD
+we update user.saveTetriBoard
+server send :
+broadcast on all other user with the new shadow: SOCKET_UPDATE_TETRI_BOARD
