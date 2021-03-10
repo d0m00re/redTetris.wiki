@@ -128,3 +128,13 @@ server send SOCKET_UPDATE_TETRI_BOARD
 we update user.saveTetriBoard
 server send :
 broadcast on all other user with the new shadow: SOCKET_UPDATE_TETRI_BOARD
+
+# todo
+
+### SOCKET_LEAVE_ROOM
+client send : SOCKET_LEAVE_ROOM // unsubscribe an user on a current room 
+// remove it from the object and send SOCKET_PATCH_ROOM with the new room
+// clear user saveTetriminos and patch the user
+
+
+### SOCKET_NEW_GAME
